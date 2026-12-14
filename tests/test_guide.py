@@ -21,6 +21,14 @@ class GuideTest(unittest.TestCase):
         for s in ("표에 보일 범위만", "먼저 고른 배치가 우선", "직무별 max(0, 소요 − 가용)의 합", "번아웃 판정이 아닙니다", "CSV로 내려받아"):
             self.assertIn(s, md)
         self.assertNotIn("**'", md)                               # 따옴표 안 굵게는 마크다운에서 깨진다
+        # 화면 구성 장표(12-14 사용자 요청): 탭마다 번호 캡처 + 같은 수의 번호 설명
+        from ui.guide_regions import REGIONS, SHOT
+        self.assertEqual(md.count('class="gl-n"'), sum(len(r) for r in REGIONS.values()))
+        for path, regs in REGIONS.items():
+            self.assertTrue((ROOT / "ui" / "guide_img" / f"anno_{SHOT[path]}.png").exists(), path)
+            self.assertGreaterEqual(len(regs), 4, path)
+            for _, title, _ in regs:
+                self.assertIn(title.split(" (")[0], md)
 
     def test_guide_in_menu_and_images_exist(self):
         src = (ROOT / "app.py").read_text(encoding="utf-8")

@@ -11,6 +11,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ui import common as C  # noqa: E402
+from ui.guide_regions import REGIONS, SHOT  # noqa: E402   화면 구성 장표(번호 캡처 + 영역 설명), 2026-12-14 사용자 요청
 
 C.inject_css()
 IMG = Path(__file__).resolve().parent / "guide_img"
@@ -75,10 +76,6 @@ with a2.container(key="panel_gflow", border=True):
 SCREENS = [
     dict(path="", name="신규 프로젝트 추천", who="본부 인사담당자(주 사용 화면)",
          when="착수 예정 프로젝트의 공종별 인력을 구성하고, 계획 대비 확보 수준(인원·M/M)을 점검할 때 씁니다.",
-         layout=["예정 프로젝트 찾기(맨 위 줄: 이름·발주처 검색, 상품·지역)",
-                 "프로젝트 개요(계획 인원·미충원·공종 / 확정·요청·배치 예정 / 계획·확보 M/M) | S-curve(누적 계획 M/M 점선 · 확보 M/M 실선, 아래 직군별 월 투입 계획)",
-                 "공종별 소요 인원 표(투입 기간·계획·확정·요청·배치 예정·미충원·충원율·핵심직책 상태) | 선택 현황(점검·CSV)",
-                 "후보 선택(추천 조건 · 공종 버튼 · 후보 표 · 핵심직책 배치 예정자 지정)"],
          steps=["맨 위 **예정 프로젝트 찾기**에서 검색하거나 상품·지역으로 거른 뒤 '예정 프로젝트'를 고릅니다. 착수가 빠른 순으로 나옵니다.",
                 "**프로젝트 개요**와 **S-curve**로 계획 인원·미충원과 시점별 M/M 공백을 확인합니다. 그래프에 마우스를 올리면 월별 값이 나옵니다.",
                 "**후보 선택** 패널 위쪽에서 추천 조건을 정합니다: 가용 조건(시작일 투입 가능 / N개월 내 투입 가능 포함 / 가용 무관), N(개월), 일치 기준(일치도 높은 순 / 100% 일치만). '고급 설정'에서 상품·발주처·지역 가중치(기본 40·35·25)를 바꿀 수 있습니다.",
@@ -94,7 +91,6 @@ SCREENS = [
                ("m1_cand.png", "후보 선택 — 추천 조건, 공종 버튼, 후보 표, 위쪽 고정 요약")]),
     dict(path="search", name="경험 조건 검색", who="본부 인사담당자·프로젝트 리더",
          when="'UAE 오일·가스 사업 경험자'처럼 특정 경험 조건으로 사람을 찾을 때 씁니다(예정 프로젝트와 무관).",
-         layout=["찾고 싶은 경험(상품·발주처·지역·공종) | 보기 조건(일치 기준·가용 조건)", "지표 카드(검색 결과·가용 인력·6개월 내 Demob 예정·관련 프로젝트)", "결과 표(상위 N명)"],
          steps=["**찾고 싶은 경험**에서 상품·발주처·지역·공종을 고릅니다. 처음 값은 경험 인원이 가장 많은 조합입니다.",
                 "쓰지 않을 조건은 '(조건 없음)'으로 둡니다.",
                 "**보기 조건**에서 일치 기준과 가용 조건을 정합니다.",
@@ -104,8 +100,6 @@ SCREENS = [
          imgs=[]),
     dict(path="projects", name="프로젝트 현황판", who="본부 경영진·인사담당자",
          when="진행·예정 프로젝트의 투입·미충원·일정과 6개월 안 종료 프로젝트를 볼 때 씁니다.",
-         layout=["개요 줄(진행 프로젝트 수 등)", "프로젝트 목록 | 선택 프로젝트 상세(도급액·계획 인원·현재 투입 직군별·핵심직책 수행자)",
-                 "일정 그림(진행·예정 기간, 6개월 안 종료는 주황색)", "종료 프로젝트 성과"],
          steps=["왼쪽 **보기 조건**에서 상태·검색·상품·국내/해외·지역·발주처를 거릅니다.",
                 "목록에서 행을 클릭하면 오른쪽에 그 프로젝트의 상세가 나옵니다.",
                 "아래 일정 그림에서 곧 끝나는 프로젝트(주황색)를 확인합니다. 이 인원이 Demob 예정으로 수급의 가용에 들어갑니다."],
@@ -113,8 +107,6 @@ SCREENS = [
          imgs=[("m3_list_detail.png", "프로젝트 목록과 선택 프로젝트 상세")]),
     dict(path="people", name="인력 현황판", who="본부 경영진·인사담당자",
          when="직무별 가동률, 가용 인력, 6개월 안 Demob 예정 인력과 개인별 투입 이력을 볼 때 씁니다.",
-         layout=["개요 줄(핵심 숫자 = 가동률)", "직무별 가동 현황(사업 → 공사 → 설계) | 월별 가용 인력(누적)", "6개월 내 종료 프로젝트(후속 미배정 = Demob 예정)",
-                 "인력 목록 | 선택 인력 상세(사진·이름·상태, 투입 이력 최근 6건·예정 포함)"],
          steps=["왼쪽 **보기 조건**에서 상태·직무·직책·사번·이름 검색·장기 근무자 기준으로 목록을 거릅니다.",
                 "목록에서 행을 클릭하면 오른쪽에 상세와 투입 이력이 나옵니다.",
                 "하위 화면 **핵심 인력**·**장기 인력**은 메뉴에서 인력 현황판 바로 아래에 있습니다."],
@@ -123,8 +115,6 @@ SCREENS = [
          imgs=[("m4_list_detail.png", "인력 목록과 선택 인력 상세")]),
     dict(path="key", name="핵심 인력", who="본부장·인사담당자",
          when="핵심직책(PM·공무팀장·공사팀장·EM)의 이력 보유자, 6개월 안 예정 공석, 승계 후보를 관리할 때 씁니다.",
-         layout=["개요 줄(핵심 숫자 = 예정 핵심직책 공석)", "직책별 현황 표(이력 보유·현재 수행·가용 이력자·승계 후보·승계 비율·충당 후 비율)",
-                 "승계 후보 구성(출신 직책) | 연간 검증(처음 통과한 해)", "공석 충당 초안", "핵심 인력 목록 → 승계 후보(직책 버튼)"],
          steps=["왼쪽 **보기 조건**에서 핵심직책과 상태를 고릅니다.",
                 "직책별 현황 표에서 승계 비율이 100% 아래로 떨어지는 직책을 찾습니다.",
                 "**공석 충당 초안**에서 필요 시점 순으로 누가 공석을 채울 수 있는지 확인합니다.",
@@ -135,8 +125,6 @@ SCREENS = [
          imgs=[]),
     dict(path="long", name="장기 인력", who="프로젝트 리더·인사담당자",
          when="한 번도 쉬지 않고 오래 투입된 인력의 순환(교대·휴식) 시점을 검토할 때 씁니다.",
-         layout=["개요 줄(핵심 숫자 = 휴식 없이 다음 배정)", "순환 시점(6개월 안 월별 종료 인원, 검토 신호별) | 검토 신호·연속 기간",
-                 "직무별 장기 인원과 교대 여력", "순환 검토 목록(종료 때 연속 개월·교대 여력)"],
          steps=["왼쪽 **보기 조건**에서 장기 기준(기본 연속 60개월, 인력 현황판과 공유)·검토 신호·직무를 정합니다.",
                 "순환 시점 그래프에서 종료가 몰리는 달을 확인합니다.",
                 "순환 검토 목록에서 '휴식 없이 다음 배정' 인력부터 다음 프로젝트 시작 조정이나 교대를 검토합니다."],
@@ -145,8 +133,6 @@ SCREENS = [
          imgs=[]),
     dict(path="supply", name="인력 수급·채용 검토", who="본부 경영진",
          when="6개월 안에 어느 직무가 얼마나 모자라는지 확인하고, 경력 채용 검토 요청서 초안을 만들 때 씁니다.",
-         layout=["개요 줄(핵심 숫자 = 6개월 내 부족 인원, 경영진 요약)", "직무별 수급 표(판정·부족·가용·소요·소요처) | 시점별 소요 대비 가용(누적)",
-                 "경력 채용 검토 요청서(초안) → 요청 목록(CSV)"],
          steps=["개요 줄에서 부족 인원, 소요·가용·Demob 예정, 가장 부족한 직무를 확인합니다.",
                 "**직무별 수급** 표에서 직무마다 판정·부족·가용(가용 인력 + Demob 예정)·소요와 소요처(진행 미충원, 착수가 가까운 예정 프로젝트)를 봅니다. 칸이 진할수록 인원이 많습니다.",
                 "왼쪽 **판정 보기**로 경력 채용 검토 직무만 볼 수 있고, **판정 기준**에서 기준 인원을 바꾸면 판정이 다시 계산됩니다.",
@@ -157,8 +143,6 @@ SCREENS = [
          imgs=[("m7_jobs.png", "직무별 수급 표, 시점별 소요 대비 가용, 요청서 초안")]),
     dict(path="results", name="분석 결과", who="교수자·본부 경영진",
          when="유사경험 인력 투입과 원가 성과(CPI)의 관계(1부)와 추천 백테스트(2부) 결과를 볼 때 씁니다.",
-         layout=["개요 줄(1표준편차당 CPI 변화, 신뢰구간, 검출률 등)", "가설과 분석 모형 | 투입률–CPI 산점도", "회귀 결과 | 강건성",
-                 "탐색 분석 | 검출력 모의 실험", "표본 크기별 검출률", "추천 백테스트", "해석과 한계"],
          steps=["개요 줄의 핵심 숫자와 '결론 요약'을 먼저 읽습니다.",
                 "산점도·백테스트 그래프의 점에 마우스를 올리면 프로젝트별 값이 나옵니다.",
                 "'해석과 한계'에서 결과를 읽을 때 주의할 점을 확인합니다."],
@@ -167,25 +151,47 @@ SCREENS = [
          imgs=[]),
 ]
 
+def legend(regs: list) -> None:
+    """화면 구성 장표의 번호 설명(캡처의 주황 번호와 같은 순서)."""
+    rows = "".join(f'<div class="gl-row"><span class="gl-n">{i}</span><div><b>{C.esc(t)}</b><br>'
+                   f'<span class="gl-d">{C.esc(d)}</span></div></div>' for i, (_, t, d) in enumerate(regs, 1))
+    st.markdown(f'<div class="gl">{rows}</div>', unsafe_allow_html=True)
+
+
+st.markdown("""<style>
+.gl-row{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #EEF1F6; font-size:14px; line-height:1.55;}
+.gl-row:last-child{border-bottom:none;}
+.gl-n{flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%; background:#EA580C; color:#fff;
+      font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center;}
+.gl-d{color:#475569;}
+</style>""", unsafe_allow_html=True)
+
 with st.container(key="panel_gscreens", border=True):
     C.panel_title("화면별 사용법", right="탭을 눌러 화면을 고르세요")
     for tab, s in zip(st.tabs([s["name"] for s in SCREENS]), SCREENS):
         with tab:
             st.markdown(f'<div class="rnote" style="display:block"><b>언제 쓰나</b> {C.esc(s["when"])} '
                         f'<span style="color:#64748B">· 주 사용자: {C.esc(s["who"])}</span></div>', unsafe_allow_html=True)
-            b1, b2 = st.columns([1, 1.35], gap="medium")
-            with b1:
-                sub("화면 구성(위에서 아래로)")
-                numbered(s["layout"])
+            regs = REGIONS[s["path"]]
+            sub(f"화면 구성 — 그림의 주황 번호 순서로 읽으세요 (영역 {len(regs)}개)")
+            g1, g2 = st.columns([1.45, 1], gap="medium")
+            with g1:
+                with st.container(height=660, border=True):          # 화면 전체 캡처라 길다 → 상자 안에서 스크롤
+                    st.image(str(IMG / f"anno_{SHOT[s['path']]}.png"), width="stretch")
+                st.caption("그림은 상자 안에서 위아래로 스크롤됩니다. 실제 화면은 오른쪽 아래 링크로 엽니다.")
+            with g2:
+                legend(regs)
                 go(s["path"], f"{s['name']} 열기")
-            with b2:
+            b1, b2 = st.columns([1, 1.2], gap="medium")
+            with b1:
                 sub("사용 순서")
                 numbered(s["steps"])
+            with b2:
                 sub("알아둘 점")
                 bullets(s["notes"])
             for f, cap in s["imgs"]:
                 if (IMG / f).exists():
-                    with st.expander(f"화면 예시 — {cap}"):
+                    with st.expander(f"조작 예시 — {cap}"):
                         st.image(str(IMG / f), caption=cap, width="stretch")
 
 # ---------------------------------------------------------------- 3줄: 용어 | 자주 묻는 질문
