@@ -40,7 +40,7 @@ def bullets(items: list[str]) -> None:
 
 
 # ---------------------------------------------------------------- 1줄: 처음 사용할 때 | 업무별로 시작하기
-a1, a2 = st.columns([1.15, 1])
+a1, a2 = st.columns(2)            # 12-14 사용자 요청: 두 패널 넓이 동일
 with a1.container(key="panel_gstart", border=True):
     C.panel_title("처음 사용할 때", right="모든 화면 공통")
     sub("화면 읽는 순서")
@@ -160,29 +160,45 @@ def legend(regs: list) -> None:
 
 st.markdown("""<style>
 .gl-row{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #EEF1F6; font-size:14px; line-height:1.55;}
-.gl-row:last-child{border-bottom:none;}
 .gl-n{flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%; background:#EA580C; color:#fff;
       font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center;}
 .gl-d{color:#475569;}
+.gl{border-top:1px solid #EEF1F6;}
+/* 화면 구성 장표(12-14 사용자 요청): 왼쪽 그림 상자의 높이 = 오른쪽 번호 설명 목록 높이(마지막 줄 선과 맞춤).
+   줄을 늘려(stretch) 왼쪽 칸을 오른쪽 높이에 맞추고, 그림 상자는 기본 높이 0에서 남은 높이만 채우며 안쪽에서 스크롤한다. */
+[class*="st-key-gshot_"] [data-testid="stHorizontalBlock"] {align-items:stretch !important;}
+[class*="st-key-gshot_"] [data-testid="stColumn"] > [data-testid="stVerticalBlock"] {height:100%;}
+[data-testid="stLayoutWrapper"]:has(> [class*="st-key-gimg_"]) {flex:1 1 0 !important; min-height:0 !important;
+  margin-bottom:-16px;}   /* 오른쪽 글 상자(stMarkdownContainer)의 아래 여백 -16px만큼 칸이 짧게 잡혀 → 같은 만큼 늘려 끝선을 맞춤 */
+[class*="st-key-gimg_"] {height:100% !important; overflow-y:auto !important;}
+/* 용어 표 아래 여백(12-14 사용자 지적): 글 상자의 아래 여백 -16px 때문에 표가 패널 바닥에 붙음 → 보정 + 10px */
+.st-key-panel_gterms .mtw {margin-bottom:calc(1rem + 10px);}
+/* 조작 예시(펼치기): 눌러서 여는 곳임이 보이게 연한 파랑 바탕 */
+.st-key-panel_gscreens [data-testid="stExpander"] details {background:#EEF4FC; border-color:#C9D8EE;}
+.st-key-panel_gscreens [data-testid="stExpander"] summary:hover {background:#E1ECFA;}
+.st-key-panel_gscreens [data-testid="stExpander"] summary p {color:#1D4ED8; font-weight:600;}
 </style>""", unsafe_allow_html=True)
 
 with st.container(key="panel_gscreens", border=True):
     C.panel_title("화면별 사용법", right="탭을 눌러 화면을 고르세요")
-    for tab, s in zip(st.tabs([s["name"] for s in SCREENS]), SCREENS):
+    for n, (tab, s) in enumerate(zip(st.tabs([s["name"] for s in SCREENS]), SCREENS)):
         with tab:
             st.markdown(f'<div class="rnote" style="display:block"><b>언제 쓰나</b> {C.esc(s["when"])} '
                         f'<span style="color:#64748B">· 주 사용자: {C.esc(s["who"])}</span></div>', unsafe_allow_html=True)
             regs = REGIONS[s["path"]]
             sub(f"화면 구성 — 그림의 주황 번호 순서로 읽으세요 (영역 {len(regs)}개)")
-            g1, g2 = st.columns([1.45, 1], gap="medium")
-            with g1:
-                with st.container(height=660, border=True):          # 화면 전체 캡처라 길다 → 상자 안에서 스크롤
-                    st.image(str(IMG / f"anno_{SHOT[s['path']]}.png"), width="stretch")
-                st.caption("그림은 상자 안에서 위아래로 스크롤됩니다. 실제 화면은 오른쪽 아래 링크로 엽니다.")
-            with g2:
-                legend(regs)
+            with st.container(key=f"gshot_{n}"):
+                g1, g2 = st.columns([1.45, 1], gap="medium")
+                with g1:
+                    with st.container(key=f"gimg_{n}", border=True):   # 화면 전체 캡처라 길다 → 오른쪽 설명 높이만큼 보이고 안에서 스크롤
+                        st.image(str(IMG / f"anno_{SHOT[s['path']]}.png"), width="stretch")
+                with g2:
+                    legend(regs)
+            h1, h2 = st.columns([1.45, 1], gap="medium")
+            h1.caption("그림은 상자 안에서 위아래로 스크롤됩니다.")
+            with h2:
                 go(s["path"], f"{s['name']} 열기")
-            b1, b2 = st.columns([1, 1.2], gap="medium")
+            b1, b2 = st.columns(2, gap="medium")                       # 12-14 사용자 요청: 사용 순서 | 알아둘 점 넓이 동일
             with b1:
                 sub("사용 순서")
                 numbered(s["steps"])
@@ -195,7 +211,7 @@ with st.container(key="panel_gscreens", border=True):
                         st.image(str(IMG / f), caption=cap, width="stretch")
 
 # ---------------------------------------------------------------- 3줄: 용어 | 자주 묻는 질문
-c1, c2 = st.columns([1.1, 1])
+c1, c2 = st.columns([1.45, 1])    # 12-14 사용자 요청: 용어를 넓게, 자주 묻는 질문은 좁게
 with c1.container(key="panel_gterms", border=True):
     C.panel_title("용어", right="화면 계산과 같은 정의")
     st.markdown(C.mini_table(["용어", "뜻"], [
