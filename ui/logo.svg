@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="231" height="42" viewBox="0 0 231 42">
+  <!-- 2026-12-10: 사이드바 폭에 꽉 차게 그리도록 그림 폭을 글자 끝에 맞췄다(예전 250x40은 오른쪽이 비어 작게 보였다).
+       제목은 textLength로 길이를 고정해 글꼴이 달라도(로고 그림 안에서는 웹 글꼴을 못 써 맑은 고딕) 넘치지 않는다. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4C8DF6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="4" width="34" height="34" rx="8.5" fill="url(#g)"/>
+  <rect x="7.44" y="11.44" width="8.5" height="8.5" rx="2.1" fill="#fff"/>
+  <rect x="18.06" y="11.44" width="8.5" height="8.5" rx="2.1" fill="#fff"/>
+  <rect x="7.44" y="22.06" width="8.5" height="8.5" rx="2.1" fill="#fff"/>
+  <rect x="18.86" y="22.86" width="6.9" height="6.9" rx="1.7" fill="none" stroke="#fff" stroke-width="1.6"/>
+  <text x="43" y="20" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF"
+        textLength="187" lengthAdjust="spacingAndGlyphs">프로젝트 인력운영 시스템</text>
+  <text x="43.5" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#7F9CC8" letter-spacing="1.8">PROJECT STAFFING SYSTEM</text>
+</svg>

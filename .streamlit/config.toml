@@ -1,0 +1,40 @@
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#F1F4F9"
+textColor = "#0F1B2D"
+borderColor = "#DDE3EC"
+showWidgetBorder = true
+baseRadius = "8px"
+# 글꼴: Pretendard(한글·숫자·영문을 같은 크기·굵기로 맞춘 글꼴, SIL OFL)를 앱 폴더 static/fonts/에 두고 쓴다.
+# 2026-12-10 수정: 예전 값 "Pretendard Variable:CDN주소, Malgun Gothic, sans-serif"는 Streamlit이 쉼표 뒤까지 주소로 읽어
+# 글꼴 요청이 실패했다 → 숫자·영문은 Source Sans, 한글은 윈도 글꼴로 섞여 숫자가 한글보다 작아 보였다.
+# 파일을 앱에 두면 인터넷이 없어도(발표·캡처) 같은 글꼴로 보인다. 아래 [server] enableStaticServing 필요.
+font = "Pretendard Variable, Malgun Gothic, sans-serif"
+dataframeBorderColor = "#E6EAF0"
+dataframeHeaderBackgroundColor = "#F6F8FB"
+showSidebarBorder = false
+
+[[theme.fontFaces]]
+family = "Pretendard Variable"
+url = "app/static/fonts/PretendardVariable.woff2"
+weight = "45 920"
+style = "normal"
+
+# 왼쪽 메뉴: 진한 남색 바탕. 조건 입력칸도 같은 계열로 그려지게 사이드바 전용 색을 지정한다.
+[theme.sidebar]
+backgroundColor = "#0B1E3A"
+secondaryBackgroundColor = "#132A4C"
+textColor = "#C9D5E8"
+borderColor = "#25426C"
+primaryColor = "#5B9BFF"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false

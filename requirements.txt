@@ -1,0 +1,8 @@
+# 2026-12-14 배포(Streamlit Community Cloud)용으로 로컬에서 테스트한 버전에 고정(Python 3.14 기준)
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+altair==6.3.0
+streamlit==1.68.0   # 화면 CSS가 이 버전의 내부 구조(data-testid)에 맞춰져 있다(2026-12-14 디자인 점검). 올릴 때는 화면 전체 확인

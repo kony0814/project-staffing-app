@@ -1,0 +1,5 @@
+{
+  "scenario": "큰 효과",
+  "beta_std": 0.3,
+  "beta_true_log": 0.021
+}
